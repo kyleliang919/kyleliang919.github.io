@@ -3,174 +3,400 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaizhao Liang - AI Researcher</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script> 
+    <title>Kaizhao Liang — AI Researcher</title>
+    <meta name="description" content="Kaizhao Liang — AI researcher working on efficient training and inference of large models. Member of Technical Staff at Microsoft AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
     <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --ink: #16181d;
+            --ink-soft: #40454e;
+            --ink-faint: #767c86;
+            --line: #e6e8ec;
+            --line-soft: #f0f1f4;
+            --accent: #14532d;
+            --accent-ink: #166534;
+            --accent-tint: #eef4f0;
+            --radius: 10px;
+            --maxw: 760px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Roboto', sans-serif;
-            background: #F4F4F4;
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
             margin: 0;
             padding: 0;
+            line-height: 1.7;
+            font-size: 16.5px;
+            -webkit-font-smoothing: antialiased;
         }
         .container {
-            width: 80%;
-            margin: auto;
-            padding: 20px;
-        }
-        header {
-            background: #BF5700;
-            color: #333;
-            padding: 30px 0;
-            border-bottom: 4px solid #0078D4;
-            text-align: center;
-            font-weight: bold;
-        }
-        .profile {
-            text-align: center;
-            padding: 20px 0;
-        }
-        .profile img {
-            width: 150px;
-            border-radius: 50%;
-            border: 3px solid #0078D4;
-        }
-        .main-content {
-            background: white;
-            padding: 20px;
-            margin-top: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            border-radius: 10px;
-        }
-        h2 {
-            color: #0078D4;
-            border-bottom: 2px solid #BF5700;
-            padding-bottom: 5px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 32px;
         }
         a {
-            color: #0078D4;
+            color: var(--accent-ink);
             text-decoration: none;
-            font-weight: bold;
+            border-bottom: 1px solid rgba(22,101,52,0.25);
+            transition: border-color 0.15s ease, color 0.15s ease;
         }
         a:hover {
-            color: #BF5700;
-            text-decoration: underline;
+            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
-        .highlight-work {
-            background: #BF5700;
-            color: #333;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
+
+        /* ---- Hero ---- */
+        header {
+            padding: 64px 0 36px;
         }
-        .highlight-work a {
-            color: #333;
-            font-weight: bold;
-            text-decoration: underline;
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
-        .social-links {
-            margin-top: 20px;
+        .hero img {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--line);
         }
-        .social-links a {
-            color: #0078D4;
-            margin: 0 15px;
-            font-size: 28px;
+        .hero h1 {
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 500;
+            font-size: 2.2rem;
+            letter-spacing: -0.015em;
+            margin: 0 0 5px;
+            line-height: 1.1;
+            color: var(--ink);
         }
-        .publication, .project {
-            margin-bottom: 15px;
+        .hero .role {
+            color: var(--ink);
+            font-size: 1.04rem;
+            font-weight: 500;
+            margin: 0 0 2px;
         }
-        @media (max-width: 768px) {
-            .container {
-                width: 95%;
-            }
+        .hero .loc {
+            color: var(--ink-faint);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .social {
+            margin-top: 15px;
+            display: flex;
+            gap: 16px;
+        }
+        .social a {
+            color: var(--ink-faint);
+            font-size: 1.15rem;
+            border: none;
+        }
+        .social a:hover { color: var(--accent); }
+
+        /* ---- Sections ---- */
+        main { border-top: 1px solid var(--line); }
+        section { padding: 34px 0; border-bottom: 1px solid var(--line-soft); }
+        section:last-of-type { border-bottom: none; }
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 0 0 22px;
+            color: var(--ink-faint);
+        }
+        p { margin: 0 0 14px; color: var(--ink-soft); }
+        section p:last-child { margin-bottom: 0; }
+        .about p { color: var(--ink-soft); font-size: 1.02rem; }
+        .about strong, p strong { color: var(--ink); font-weight: 600; }
+
+        /* ---- Entry lists ---- */
+        .entry { margin-bottom: 20px; }
+        .entry:last-child { margin-bottom: 0; }
+        .entry .title { font-weight: 500; color: var(--ink); display: block; line-height: 1.5; }
+        .entry .title a { color: var(--ink); border-bottom-color: rgba(22,24,29,0.18); }
+        .entry .title a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+        .entry .meta { color: var(--ink-faint); font-size: 0.9rem; margin: 3px 0 0; }
+        .entry .meta strong { color: var(--ink-soft); }
+        .venue {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--accent-ink);
+            background: var(--accent-tint);
+            border: 1px solid rgba(22,101,52,0.15);
+            padding: 1px 8px;
+            border-radius: 5px;
+            margin-left: 8px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        /* ---- Repo cards ---- */
+        .repos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .repo {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            background: var(--surface);
+            color: var(--ink);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .repo:hover {
+            border-color: #cfd3da;
+            box-shadow: 0 2px 12px rgba(16,24,40,0.06);
+        }
+        .repo .repo-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .repo .name { font-weight: 600; font-size: 0.98rem; color: var(--ink); }
+        .repo .stars { color: var(--ink-faint); font-size: 0.82rem; white-space: nowrap; }
+        .repo .stars .fa-star { color: #d9a400; }
+        .repo .desc { color: var(--ink-soft); font-size: 0.88rem; margin: 8px 0 0; line-height: 1.5; flex-grow: 1; }
+        .repo .lang { color: var(--ink-faint); font-size: 0.78rem; margin-top: 12px; }
+        .repo .lang .dot {
+            display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+            background: #3572A5; margin-right: 6px; vertical-align: middle;
+        }
+
+        /* ---- Callout ---- */
+        .callout {
+            background: var(--line-soft);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+        }
+        .callout .kicker {
+            font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em;
+            color: var(--accent-ink); margin: 0 0 8px;
+        }
+        .callout blockquote {
+            margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem;
+            font-style: italic; color: var(--ink); line-height: 1.55;
+        }
+        .callout .attrib { margin: 10px 0 0; font-size: 0.86rem; color: var(--ink-faint); }
+
+        .tags { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0 56px;
+            color: var(--ink-faint);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            body { font-size: 16px; }
+            .container { padding: 0 22px; }
+            .hero { flex-direction: column; align-items: flex-start; gap: 18px; }
+            .repos { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.9rem; }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="container">
-            <h1>Kaizhao Liang</h1>
+            <div class="hero">
+                <img src="images/profile.jpg" alt="Kaizhao Liang">
+                <div>
+                    <h1>Kaizhao Liang</h1>
+                    <p class="role">Member of Technical Staff, Microsoft AI</p>
+                    <p class="loc">Redmond, Washington, United States</p>
+                    <div class="social">
+                        <a href="https://twitter.com/KyleLiang5" target="_blank" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://github.com/kyleliang919" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/kaizhao-liang-427a42132/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/kyleliang919/kyleliang919.github.io/blob/main/Kaizhao_s_Resume.pdf" target="_blank" aria-label="Resume"><i class="fa-solid fa-file-lines"></i></a>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
+    <main>
     <div class="container">
-        <div class="profile">
-            <img src="images/profile.jpg" alt="Kaizhao Liang">
-            <h2>Kaizhao Liang</h2>
-            <p>AI Researcher | Austin, Texas, United States</p>
-            <div class="social-links">
-                <a href="https://twitter.com/KyleLiang5" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://github.com/kyleliang919" target="_blank"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/kaizhao-liang-427a42132/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/kyleliang919/kyleliang919.github.io/blob/main/Kaizhao_s_Resume.pdf" target="_blank"><i class="fa-solid fa-file-alt"></i></a>
-            </div>
-        </div>
-
-        <div class="main-content">
+        <section class="about">
             <h2>About</h2>
-            <p>I am a Ph.D. student advised by <a href="https://www.cs.utexas.edu/~lqiang/">Prof. Qiang Liu</a> from UT Austin. </p>
-            <p>In the past, I was a senior tech lead at <a href="https://sambanova.ai/">SambaNova Systems</a> working on software and hardware codesign. </p>
-            <p>Before that, I obtained my B.S. in CS from UIUC advised by <a href="https://aisecure.github.io/">Prof. Bo Li</a>. </p>
-            <p>Recently, I joined Microsoft as a Senior Researcher working on AI-agents self-improvement. </p>
-            <p>I am also actively contributing to opensourced frameworks, such as <a href="https://github.com/gradio-app/sambanova-gradio"> Gradio</a> and <a href="https://github.com/huggingface/transformers/issues/35504">Transformers</a>.</p>
-            <h2>Interests</h2>
-            <p>Efficient training and efficient neural architecture, for more details please refer to my <a href="https://github.com/kyleliang919/kyleliang919.github.io/blob/main/README.md">research statement</a></p>
+            <p>I am a <strong>Member of Technical Staff at Microsoft AI</strong>, working on AI-agent self-improvement.</p>
+            <p>I am also a Ph.D. student advised by <a href="https://www.cs.utexas.edu/~lqiang/">Prof. Qiang Liu</a> at UT Austin. Previously, I was a senior tech lead at <a href="https://sambanova.ai/">SambaNova Systems</a>, working on software–hardware co-design, and I earned my B.S. in Computer Science from UIUC, advised by <a href="https://aisecure.github.io/">Prof. Bo Li</a>.</p>
+            <p>My research centers on <strong>efficient training and efficient neural architectures</strong>. I contribute actively to open-source frameworks including <a href="https://github.com/huggingface/transformers/issues/35504">Hugging Face Transformers</a> and <a href="https://github.com/gradio-app/sambanova-gradio">Gradio</a>. For more, see my <a href="https://github.com/kyleliang919/kyleliang919.github.io/blob/main/README.md">research statement</a>.</p>
+        </section>
 
-            <div class="highlight-work">
-                <h3>Opensource Contribution: 🤗Huggingface timm adopts Cautious Optimizers</h3>
-                <blockquote class="twitter-tweet"><p lang="en" dir="ltr">One of the last minute papers I added support for that delayed this release was &#39;Cautious Optimizers&#39;... Consider me impressed, this boost appears more consistent than some of the new optimizers.</p>&mdash; Ross Wightman (@wightmanr) <a href="https://twitter.com/wightmanr/status/1864054688192073887">December 3, 2024</a></blockquote>
-                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        <section>
+            <h2>Selected Open-Source Work</h2>
+            <div class="repos">
+                <a class="repo" href="https://github.com/kyleliang919/C-Optim" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">C-Optim</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 417</span>
+                    </div>
+                    <p class="desc">Cautious Optimizers — "when it comes to optimizers, it's always better to be safe than sorry." Adopted by Hugging Face Transformers &amp; timm. [ICLR 2026]</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
+                <a class="repo" href="https://github.com/kyleliang919/Long-context-transformers" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">Long-context-transformers</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 116</span>
+                    </div>
+                    <p class="desc">Finetuning public checkpoints on 8K-length sequences from the Pile.</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
+                <a class="repo" href="https://github.com/kyleliang919/Super_Muon" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">Super_Muon</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 68</span>
+                    </div>
+                    <p class="desc">Pushing the Muon optimizer further for large-model training.</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
+                <a class="repo" href="https://github.com/kyleliang919/Online-Subspace-Descent" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">Online-Subspace-Descent</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 33</span>
+                    </div>
+                    <p class="desc">Low-rank, memory-efficient optimizer without SVD. [NeurIPS 2024]</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
+                <a class="repo" href="https://github.com/kyleliang919/looped_nanochat" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">looped_nanochat</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 1</span>
+                    </div>
+                    <p class="desc">A looped-transformer variant of the popular nanochat.</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
+                <a class="repo" href="https://github.com/kyleliang919/triton_kernels" target="_blank">
+                    <div class="repo-head">
+                        <span class="name">triton_kernels</span>
+                        <span class="stars"><i class="fa-solid fa-star"></i> 1</span>
+                    </div>
+                    <p class="desc">Simplified, easy-to-understand re-implementations of Triton kernels.</p>
+                    <p class="lang"><span class="dot"></span>Python</p>
+                </a>
             </div>
-            <h2>Blogposts</h2>
-            <div class="publication">
-                <a href="https://kyleliang919.github.io/The_Ultimate_Fast_Weights/">Your Linear Layers are Secretly Fast Weights</a>
+        </section>
+
+        <section>
+            <h2>Recognition</h2>
+            <div class="callout">
+                <p class="kicker">Hugging Face timm adopts Cautious Optimizers</p>
+                <blockquote>"One of the last-minute papers I added support for that delayed this release was 'Cautious Optimizers'… Consider me impressed, this boost appears more consistent than some of the new optimizers."</blockquote>
+                <p class="attrib">— Ross Wightman (@wightmanr), <a href="https://twitter.com/wightmanr/status/1864054688192073887" target="_blank">December 3, 2024</a></p>
             </div>
-            <div class="publication">
-                <a href="https://kyleliang919.github.io/Mem-Optim/">Design Memory Mechanism from Optimizers</a>
+        </section>
+
+        <section>
+            <h2>Writing</h2>
+            <div class="entry">
+                <span class="title"><a href="https://kyleliang919.github.io/The_Ultimate_Fast_Weights/">Your Linear Layers are Secretly Fast Weights</a></span>
             </div>
+            <div class="entry">
+                <span class="title"><a href="https://kyleliang919.github.io/Mem-Optim/">Design Memory Mechanism from Optimizers</a></span>
+            </div>
+            <div class="entry">
+                <span class="title"><a href="https://x.com/KyleLiang5/article/2078543088419840292" target="_blank">What if a Transformer could think twice?</a></span>
+            </div>
+        </section>
+
+        <section>
             <h2>Selected Publications</h2>
-            <div class="publication">
-                <a href="https://arxiv.org/abs/2510.12402">Cautious Weight Decay [ICLR 2026]</a>
-                <p>Lizhang Chen, Jonathan Li, <strong>Kaizhao Liang</strong>, Baiyu Su, Cong Xie, Nuo Wang Pierse, Chen Liang, Ni Lao, Qiang Liu</p>
+            <div class="entry">
+                <span class="title"><a href="https://arxiv.org/abs/2411.11943">Medical Video Generation for Disease Progression Simulation</a><span class="venue">CHIL 2026 · Best Paper</span></span>
+                <p class="meta">Xu Cao, <strong>Kaizhao Liang</strong>, Kuei-Da Liao, Tianren Gao, Wenqian Ye, Jintai Chen, Zhiguang Ding, Jianguo Cao, James M. Rehg, Jimeng Sun</p>
             </div>
-            <div class="publication">
-                <a href="https://www.arxiv.org/abs/2411.16085">Cautious Optimizers: Improving Training with One Line of Code [ICLR 2026]</a>
-                <p><strong>Kaizhao Liang</strong>, Lizhang Chen, Bo Liu, Qiang Liu</p>
+            <div class="entry">
+                <span class="title"><a href="https://arxiv.org/abs/2510.12402">Cautious Weight Decay</a><span class="venue">ICLR 2026</span></span>
+                <p class="meta">Lizhang Chen, Jonathan Li, <strong>Kaizhao Liang</strong>, Baiyu Su, Cong Xie, Nuo Wang Pierse, Chen Liang, Ni Lao, Qiang Liu</p>
             </div>
-            <div class="publication">
-                <a href="https://www.arxiv.org/abs/2408.12857">Memory-Efficient LLM Training with Online Subspace Descent [NeurIPS 2024]</a>
-                <p><strong>Kaizhao Liang</strong>, Bo Liu, Lizhang Chen, Qiang Liu</p>
+            <div class="entry">
+                <span class="title"><a href="https://www.arxiv.org/abs/2411.16085">Cautious Optimizers: Improving Training with One Line of Code</a><span class="venue">ICLR 2026</span></span>
+                <p class="meta"><strong>Kaizhao Liang</strong>, Lizhang Chen, Bo Liu, Qiang Liu</p>
             </div>
-            <div class="publication">
-                <a href="https://arxiv.org/abs/2112.00029">Pixelated Butterfly: Simple and Efficient Sparse training for Neural Network Models [ICLR 2022]</a>
-                <p>Beidi Chen, Tri Dao, <strong>Kaizhao Liang</strong>, Jiaming Yang, Zhao Song, Atri Rudra, Christopher Re</p>
+            <div class="entry">
+                <span class="title"><a href="https://www.arxiv.org/abs/2408.12857">Memory-Efficient LLM Training with Online Subspace Descent</a><span class="venue">NeurIPS 2024</span></span>
+                <p class="meta"><strong>Kaizhao Liang</strong>, Bo Liu, Lizhang Chen, Qiang Liu</p>
             </div>
-            <div class="publication">
-                <a href="https://arxiv.org/abs/2006.14512">Uncovering the Connections Between Adversarial Transferability and Knowledge Transferability [ICML 2020]</a>
-                <p><strong>Kaizhao Liang*</strong>, Jacky. Y. Zhang*, Boxin Wang, Zhuolin Yang, Sanmi Koyejo, Bo Li</p>
+            <div class="entry">
+                <span class="title"><a href="https://arxiv.org/abs/2112.00029">Pixelated Butterfly: Simple and Efficient Sparse Training for Neural Network Models</a><span class="venue">ICLR 2022</span></span>
+                <p class="meta">Beidi Chen, Tri Dao, <strong>Kaizhao Liang</strong>, Jiaming Yang, Zhao Song, Atri Rudra, Christopher Ré</p>
             </div>
+            <div class="entry">
+                <span class="title"><a href="https://arxiv.org/abs/2006.14512">Uncovering the Connections Between Adversarial Transferability and Knowledge Transferability</a><span class="venue">ICML 2020</span></span>
+                <p class="meta"><strong>Kaizhao Liang*</strong>, Jacky Y. Zhang*, Boxin Wang, Zhuolin Yang, Sanmi Koyejo, Bo Li</p>
+            </div>
+        </section>
 
-            <h2>Past Media Coverage</h2>
-            <div class="publication">
-                <a href="https://venturebeat.com/ai/sambanova-and-hugging-face-make-ai-chatbot-deployment-easier-with-one-click-integration/" target="_blank">
-                    SambaNova and Hugging Face make AI chatbot deployment easier with one-click integration – VentureBeat
-                </a>
-                <p>Coverage on advances in accessible AI deployment involving Hugging Face.</p>
+        <section>
+            <h2>Media Coverage</h2>
+            <div class="entry">
+                <span class="title"><a href="https://venturebeat.com/ai/sambanova-and-hugging-face-make-ai-chatbot-deployment-easier-with-one-click-integration/" target="_blank">SambaNova and Hugging Face make AI chatbot deployment easier with one-click integration</a></span>
+                <p class="meta">VentureBeat</p>
             </div>
-            <div class="publication">
-                <a href="https://venturebeat.com/ai/sambanova-challenges-openais-o1-model-with-llama-3-1-powered-demo-on-huggingface/" target="_blank">
-                    SambaNova challenges OpenAI’s O1 model with LLaMA 3.1-powered demo on Hugging Face – VentureBeat
-                </a>
-                <p>Highlights collaboration and emerging competition in the generative AI space.</p>
+            <div class="entry">
+                <span class="title"><a href="https://venturebeat.com/ai/sambanova-challenges-openais-o1-model-with-llama-3-1-powered-demo-on-huggingface/" target="_blank">SambaNova challenges OpenAI's o1 model with Llama 3.1-powered demo on Hugging Face</a></span>
+                <p class="meta">VentureBeat</p>
             </div>
-            
+        </section>
+
+        <section>
             <h2>Review Service</h2>
-            <p>CVPR[2021-2023], ICCV[2021, 2025], ICLR[2022-2024], AISTATS2022, NEURIPS[2023-2025]</p>
+            <p class="tags">CVPR 2021–2023 · ICCV 2021, 2025 · ICLR 2022–2024 · AISTATS 2022 · NeurIPS 2023–2025</p>
+        </section>
 
+        <section>
             <h2>Contact</h2>
-            <p>kaizhaol@utexas.edu</p>
-        </div>
+            <p><a href="mailto:kaizhaoliang@microsoft.com">kaizhaoliang@microsoft.com</a></p>
+        </section>
     </div>
+    </main>
+
+    <footer>
+        <div class="container">© 2026 Kaizhao Liang</div>
+    </footer>
+
+    <script>
+        // Live-update GitHub star counts from the public API on page load.
+        // Falls back silently to the static counts already in the HTML if the request fails.
+        (function () {
+            var fmt = function (n) {
+                return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+            };
+            document.querySelectorAll('.repo[href*="github.com/"]').forEach(function (card) {
+                var m = card.getAttribute('href').match(/github\.com\/([^\/]+)\/([^\/?#]+)/);
+                if (!m) return;
+                var starsEl = card.querySelector('.stars');
+                if (!starsEl) return;
+                fetch('https://api.github.com/repos/' + m[1] + '/' + m[2])
+                    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+                    .then(function (data) {
+                        if (typeof data.stargazers_count === 'number') {
+                            starsEl.innerHTML = '<i class="fa-solid fa-star"></i> ' + fmt(data.stargazers_count);
+                        }
+                    })
+                    .catch(function () { /* keep static fallback */ });
+            });
+        })();
+    </script>
 </body>
 </html>
