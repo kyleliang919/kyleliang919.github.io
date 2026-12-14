@@ -196,6 +196,32 @@
         }
         .callout .attrib { margin: 10px 0 0; font-size: 0.86rem; color: var(--ink-faint); }
 
+        /* ---- Experience ---- */
+        .job { margin-bottom: 26px; }
+        .job:last-child { margin-bottom: 0; }
+        .job-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 2px 12px;
+        }
+        .job .org { font-weight: 600; color: var(--ink); }
+        .job .dates { color: var(--ink-faint); font-size: 0.88rem; white-space: nowrap; }
+        .job .job-role { color: var(--ink-soft); font-size: 0.95rem; margin: 1px 0 0; }
+        .highlights {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .highlights li { margin-bottom: 7px; }
+        .highlights li:last-child { margin-bottom: 0; }
+        .highlights li::marker { color: var(--ink-faint); }
+        .highlights strong { color: var(--ink); font-weight: 600; }
+        .highlights .venue { margin-left: 4px; }
+
         .tags { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
 
         footer {
@@ -241,6 +267,39 @@
             <p>I am a <strong>Member of Technical Staff at Microsoft AI</strong>, working on AI-agent self-improvement.</p>
             <p>I am also a Ph.D. student advised by <a href="https://www.cs.utexas.edu/~lqiang/">Prof. Qiang Liu</a> at UT Austin. Previously, I was a senior tech lead at <a href="https://sambanova.ai/">SambaNova Systems</a>, working on software–hardware co-design, and I earned my B.S. in Computer Science from UIUC, advised by <a href="https://aisecure.github.io/">Prof. Bo Li</a>.</p>
             <p>My research centers on <strong>efficient training and efficient neural architectures</strong>. I contribute actively to open-source frameworks including <a href="https://github.com/huggingface/transformers/issues/35504">Hugging Face Transformers</a> and <a href="https://github.com/gradio-app/sambanova-gradio">Gradio</a>. For more, see my <a href="https://github.com/kyleliang919/kyleliang919.github.io/blob/main/README.md">research statement</a>.</p>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <div class="job">
+                <div class="job-head">
+                    <span class="org">Microsoft AI</span>
+                    <span class="dates">Nov 2025 – Present</span>
+                </div>
+                <p class="job-role">Member of Technical Staff, MAI Superintelligence</p>
+                <ul class="highlights">
+                    <li><strong>MAI Code 2.1</strong><span class="venue">Lead</span> — leading the model end to end, from architecture design through post-training. Scored 53 on the <a href="https://x.com/ArtificialAnlys/status/2131058213025894543" target="_blank">Artificial Analysis Coding Agent Index</a>, 14 points above MAI Code 2 and level with GPT-6.2 Astra.</li>
+                    <li><a href="https://microsoft.ai/models/mai-code-2/" target="_blank"><strong>MAI Code 2 &amp; MAI Code 2 Flash</strong></a> — Microsoft's enterprise coding models, launched at Ignite 2026.</li>
+                    <li><a href="https://microsoft.ai/news/introducingmai-code-1-flash/" target="_blank"><strong>MAI Code 1 Flash</strong></a> — a coding model trained from the ground up for everyday developer work in GitHub Copilot.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head">
+                    <span class="org">Meshy</span>
+                    <span class="dates">Jan 2025 – Oct 2025</span>
+                </div>
+                <p class="job-role">Research Scientist (ML)</p>
+            </div>
+            <div class="job">
+                <div class="job-head">
+                    <span class="org">SambaNova Systems</span>
+                    <span class="dates">Jun 2020 – Dec 2024</span>
+                </div>
+                <p class="job-role">Software Engineer → Senior Principal Software Engineer (ML)</p>
+                <ul class="highlights">
+                    <li>Led cross-functional teams on large-scale training and fast inference on dataflow hardware: Composition of Experts (Samba-1), speculative decoding, and structured sparsity (Pixelated Butterfly).</li>
+                </ul>
+            </div>
         </section>
 
         <section>
