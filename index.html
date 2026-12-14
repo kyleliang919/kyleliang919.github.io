@@ -228,6 +228,20 @@
             .bars .name { grid-column: 1 / -1; white-space: normal; }
         }
 
+        /* ---- Artificial Analysis figure ---- */
+        .aa-figure { margin: 2px 0 0; }
+        .aa-frame { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+        .aa-frame a { display: block; border: none; }
+        .aa-frame img { display: block; width: 100%; height: auto; }
+        .aa-figure figcaption { font-size: 0.8rem; color: var(--ink-faint); line-height: 1.55; margin-top: 8px; }
+        .aa-figure .narrow-hint { display: none; }
+        .impact-card .viz-table .bars { margin-top: 10px; }
+        @media (max-width: 640px) {
+            .aa-frame { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .aa-frame img { width: 680px; max-width: none; }
+            .aa-figure .narrow-hint { display: inline; }
+        }
+
         /* ---- Speedrun card ---- */
         .impact-card {
             border: 1px solid var(--line);
@@ -437,26 +451,35 @@
                     <p class="kicker">Artificial Analysis: MAI Code 2.1 ties GPT-6.2 Astra on the Coding Agent Index</p>
                     <div class="hero-fig"><span class="num">53</span><span class="of">on the Coding Agent Index</span></div>
                     <p class="lede">for MAI Code 2.1 in GitHub Copilot CLI: level with GPT-6.2 Astra in Codex, and 14 points above MAI Code 2.</p>
-                    <ol class="bars" aria-label="Artificial Analysis Coding Agent Index scores, December 10, 2026. Higher is better.">
-                        <li><span class="name">Gemini 4 Neon (xhigh)<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:98.33%"></span></span><span class="val">59</span></li>
-                        <li><span class="name">Claude Fable 5.2 (xhigh)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
-                        <li><span class="name">Claude Opus 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
-                        <li><span class="name">Claude Sonnet 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:93.33%"></span></span><span class="val">56</span></li>
-                        <li><span class="name">Muse Wonder Full (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:90.00%"></span></span><span class="val">54</span></li>
-                        <li class="me"><span class="name">MAI Code 2.1<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
-                        <li><span class="name">GPT-6.2 Astra (max)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
-                        <li><span class="name">Gemini 4 Hydrogen<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:86.67%"></span></span><span class="val">52</span></li>
-                        <li><span class="name">GPT-6.2 Sol (xhigh)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:83.33%"></span></span><span class="val">50</span></li>
-                        <li><span class="name">Kimi K3.1 Pro<span class="h"> · Kimi Code CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:81.67%"></span></span><span class="val">49</span></li>
-                        <li><span class="name">Muse Ember 1.1 (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:76.67%"></span></span><span class="val">46</span></li>
-                        <li><span class="name">Muse Wonder (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:73.33%"></span></span><span class="val">44</span></li>
-                        <li><span class="name">Grok 4.7 (xhigh)<span class="h"> · Grok Build</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:70.00%"></span></span><span class="val">42</span></li>
-                        <li><span class="name">Mistral Large 4 (high)<span class="h"> · Mistral Vibe</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:68.33%"></span></span><span class="val">41</span></li>
-                        <li><span class="name">GLM-5.3 (max)<span class="h"> · OpenCode</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:66.67%"></span></span><span class="val">40</span></li>
-                        <li class="prev"><span class="name">MAI Code 2<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:65.00%"></span></span><span class="val">39</span></li>
-                        <li><span class="name">DeepSeek<span class="h"> · DeepSeek Harness</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:61.67%"></span></span><span class="val">37</span></li>
-                    </ol>
-                    <p class="viz-note">Artificial Analysis Coding Agent Index v2.1, which incorporates FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA; higher is better. Each model runs in the agent harness named beside it. Scores as published by <a href="https://x.com/ArtificialAnlys/status/2131058213025894543" target="_blank">Artificial Analysis</a> on December 10, 2026.</p>
+                    <figure class="aa-figure">
+                        <div class="aa-frame">
+                            <a href="images/aa-coding-agent-index-2026-12-10.jpg" target="_blank"><img src="images/aa-coding-agent-index-2026-12-10.jpg" width="2816" height="912" loading="lazy"
+                                alt="Artificial Analysis Coding Agent Index bar chart of 17 coding agents. MAI Code 2.1 in GitHub Copilot scores 53, level with GPT-6.2 Astra in Codex, with an arrow up from MAI Code 2 at 39. Gemini 4 Neon in Antigravity CLI leads at 59."></a>
+                        </div>
+                        <figcaption>Chart by <a href="https://x.com/ArtificialAnlys/status/2131058213025894543" target="_blank">Artificial Analysis</a>, posted December 10, 2026. Coding Agent Index v2.1; checkered bars have no public API.<span class="narrow-hint"> Scroll sideways to see the full chart, or tap it to open.</span></figcaption>
+                    </figure>
+                    <details class="viz-table">
+                        <summary>Show the scores as text</summary>
+                        <ol class="bars" aria-label="Artificial Analysis Coding Agent Index scores, December 10, 2026. Higher is better.">
+                            <li><span class="name">Gemini 4 Neon (xhigh)<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:98.33%"></span></span><span class="val">59</span></li>
+                            <li><span class="name">Claude Fable 5.2 (xhigh)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
+                            <li><span class="name">Claude Opus 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
+                            <li><span class="name">Claude Sonnet 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:93.33%"></span></span><span class="val">56</span></li>
+                            <li><span class="name">Muse Wonder Full (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:90.00%"></span></span><span class="val">54</span></li>
+                            <li class="me"><span class="name">MAI Code 2.1<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
+                            <li><span class="name">GPT-6.2 Astra (max)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
+                            <li><span class="name">Gemini 4 Hydrogen<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:86.67%"></span></span><span class="val">52</span></li>
+                            <li><span class="name">GPT-6.2 Sol (xhigh)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:83.33%"></span></span><span class="val">50</span></li>
+                            <li><span class="name">Kimi K3.1 Pro<span class="h"> · Kimi Code CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:81.67%"></span></span><span class="val">49</span></li>
+                            <li><span class="name">Muse Ember 1.1 (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:76.67%"></span></span><span class="val">46</span></li>
+                            <li><span class="name">Muse Wonder (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:73.33%"></span></span><span class="val">44</span></li>
+                            <li><span class="name">Grok 4.7 (xhigh)<span class="h"> · Grok Build</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:70.00%"></span></span><span class="val">42</span></li>
+                            <li><span class="name">Mistral Large 4 (high)<span class="h"> · Mistral Vibe</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:68.33%"></span></span><span class="val">41</span></li>
+                            <li><span class="name">GLM-5.3 (max)<span class="h"> · OpenCode</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:66.67%"></span></span><span class="val">40</span></li>
+                            <li class="prev"><span class="name">MAI Code 2<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:65.00%"></span></span><span class="val">39</span></li>
+                            <li><span class="name">DeepSeek<span class="h"> · DeepSeek Harness</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:61.67%"></span></span><span class="val">37</span></li>
+                        </ol>
+                    </details>
                 </div>
 
                 <div class="impact-card">
