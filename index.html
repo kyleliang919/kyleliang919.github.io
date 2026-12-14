@@ -202,17 +202,31 @@
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em;
             color: var(--accent-ink); margin: 0 0 8px;
         }
-        /* Embedded post: the fallback quote matches .callout until the widget loads */
-        .embed blockquote.twitter-tweet {
-            margin: 0; background: var(--line-soft); border: 1px solid var(--line);
-            border-left: 3px solid var(--accent); border-radius: var(--radius);
-            padding: 18px 22px; color: var(--ink-faint); font-size: 0.86rem;
+        /* ---- Ranked bars (Artificial Analysis card) ---- */
+        .bars {
+            list-style: none; margin: 2px 0 0; padding: 0;
+            display: grid; grid-template-columns: max-content 1fr 1.6em; column-gap: 12px;
         }
-        .embed blockquote.twitter-tweet p {
-            font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; font-style: italic;
-            color: var(--ink); line-height: 1.55; margin: 0 0 10px;
+        .bars li {
+            grid-column: 1 / -1;
+            display: grid; grid-template-columns: subgrid; align-items: center;
+            padding: 2px 6px; margin: 0 -6px; border-radius: 6px;
+            font-size: 0.84rem; line-height: 1.5;
         }
-        .embed .twitter-tweet-rendered { margin: 0 !important; }
+        .bars li:hover { background: var(--line-soft); }
+        .bars .name { color: var(--ink-soft); white-space: nowrap; }
+        .bars .name .h { color: var(--ink-faint); }
+        .bars .track { height: 10px; border-left: 1px solid #d5d9df; }
+        .bars .bar { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #cfd4db; }
+        .bars .val { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+        .bars li.me .name, .bars li.me .val { color: var(--ink); font-weight: 600; }
+        .bars li.me .bar { background: #166534; }
+        .bars li.prev .bar { background: #9cc3a8; }
+        @media (max-width: 560px) {
+            .bars { display: block; }
+            .bars li { grid-template-columns: 1fr 1.6em; column-gap: 12px; row-gap: 2px; padding: 4px 6px; }
+            .bars .name { grid-column: 1 / -1; white-space: normal; }
+        }
 
         /* ---- Speedrun card ---- */
         .impact-card {
@@ -419,12 +433,30 @@
         <section>
             <h2>Recognition</h2>
             <div class="recog">
-                <div class="embed">
+                <div class="impact-card">
                     <p class="kicker">Artificial Analysis: MAI Code 2.1 ties GPT-6.2 Astra on the Coding Agent Index</p>
-                    <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none" data-theme="light">
-                        <p lang="en" dir="ltr">Microsoft’s MAI Code 2.1 scores 53 on the Coding Agent Index in GitHub Copilot CLI, up 14 points from MAI Code 2 and level with GPT-6.2 Astra in Codex.</p>
-                        — Artificial Analysis (@ArtificialAnlys), <a href="https://twitter.com/ArtificialAnlys/status/2131058213025894543" target="_blank">December 10, 2026</a>
-                    </blockquote>
+                    <div class="hero-fig"><span class="num">53</span><span class="of">on the Coding Agent Index</span></div>
+                    <p class="lede">for MAI Code 2.1 in GitHub Copilot CLI: level with GPT-6.2 Astra in Codex, and 14 points above MAI Code 2.</p>
+                    <ol class="bars" aria-label="Artificial Analysis Coding Agent Index scores, December 10, 2026. Higher is better.">
+                        <li><span class="name">Gemini 4 Neon (xhigh)<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:98.33%"></span></span><span class="val">59</span></li>
+                        <li><span class="name">Claude Fable 5.2 (xhigh)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
+                        <li><span class="name">Claude Opus 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:96.67%"></span></span><span class="val">58</span></li>
+                        <li><span class="name">Claude Sonnet 5.5 (max)<span class="h"> · Claude Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:93.33%"></span></span><span class="val">56</span></li>
+                        <li><span class="name">Muse Wonder Full (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:90.00%"></span></span><span class="val">54</span></li>
+                        <li class="me"><span class="name">MAI Code 2.1<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
+                        <li><span class="name">GPT-6.2 Astra (max)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:88.33%"></span></span><span class="val">53</span></li>
+                        <li><span class="name">Gemini 4 Hydrogen<span class="h"> · Antigravity CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:86.67%"></span></span><span class="val">52</span></li>
+                        <li><span class="name">GPT-6.2 Sol (xhigh)<span class="h"> · Codex</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:83.33%"></span></span><span class="val">50</span></li>
+                        <li><span class="name">Kimi K3.1 Pro<span class="h"> · Kimi Code CLI</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:81.67%"></span></span><span class="val">49</span></li>
+                        <li><span class="name">Muse Ember 1.1 (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:76.67%"></span></span><span class="val">46</span></li>
+                        <li><span class="name">Muse Wonder (max)<span class="h"> · Muse Code</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:73.33%"></span></span><span class="val">44</span></li>
+                        <li><span class="name">Grok 4.7 (xhigh)<span class="h"> · Grok Build</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:70.00%"></span></span><span class="val">42</span></li>
+                        <li><span class="name">Mistral Large 4 (high)<span class="h"> · Mistral Vibe</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:68.33%"></span></span><span class="val">41</span></li>
+                        <li><span class="name">GLM-5.3 (max)<span class="h"> · OpenCode</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:66.67%"></span></span><span class="val">40</span></li>
+                        <li class="prev"><span class="name">MAI Code 2<span class="h"> · GitHub Copilot</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:65.00%"></span></span><span class="val">39</span></li>
+                        <li><span class="name">DeepSeek<span class="h"> · DeepSeek Harness</span></span><span class="track" aria-hidden="true"><span class="bar" style="width:61.67%"></span></span><span class="val">37</span></li>
+                    </ol>
+                    <p class="viz-note">Artificial Analysis Coding Agent Index v2.1, which incorporates FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA; higher is better. Each model runs in the agent harness named beside it. Scores as published by <a href="https://x.com/ArtificialAnlys/status/2131058213025894543" target="_blank">Artificial Analysis</a> on December 10, 2026.</p>
                 </div>
 
                 <div class="impact-card">
@@ -527,7 +559,6 @@
         <div class="container">© 2026 Kaizhao Liang</div>
     </footer>
 
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     <script>
         // NanoGPT speedrun world records (main track), from KellerJordan/modded-nanogpt.
         // Each row: [record #, date, minutes, uses Cautious Weight Decay, no code in repo (inferred)].
