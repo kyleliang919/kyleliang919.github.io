@@ -40,7 +40,6 @@ Four and a half years at SambaNova Systems, building training and inference on d
 My recent writing connects optimizers to architectures.
 
 - [**Your Linear Layers are Secretly Fast Weights**](https://kyleliang919.github.io/The_Ultimate_Fast_Weights/): a linear layer trained by gradient descent is already a fast-weight memory, and its update amounts to linear attention over the training data. Read this way, an optimizer's update rule is a memory-write rule, which suggests models that keep learning while they generate.
-- **Design Memory Mechanism from Optimizers**: deriving memory mechanisms for sequence models from optimizer update rules.
 - [**What if a Transformer could think twice?**](https://x.com/KyleLiang5/article/2078543088419840292): looped transformers that reuse their layers to spend more compute on each token.
 
 ## Future Directions
